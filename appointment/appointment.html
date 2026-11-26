@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Book Appointment | Care Clinic</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="appointment.css">
+    </head>
+
+    <body>
+        <header class="top-bar" aria-label="Top navigation"></header>
+
+        <main class="appointment-page">
+            <section class="page-heading">
+                <p class="small-title">APPOINTMENTS</p>
+                <h1>Book an appointment</h1>
+                <p class="heading-text">Choose your doctor, preferred date, and available time.</p>
+            </section>
+
+            <section class="appointment-box">
+                <div class="booking-form">
+                    <div class="form-title">
+                        <span>1</span>
+                        <div>
+                            <h2>Appointment</h2>
+                            <p>Fill in the details to continue.</p>
+                        </div>
+                    </div>
+
+                    <form id="booking-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="specialty">Specialty</label>
+                                <select id="specialty" name="specialty">
+                                    <option value="">Select specialty</option>
+                                    <option value="general">General Medicine</option>
+                                    <option value="cardiology">Cardiology</option>
+                                    <option value="dermatology">Dermatology</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="doctor">Doctor</label>
+                                <select id="doctor" name="doctor" disabled>
+                                    <option value="">Select specialty first</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group date-group">
+                            <label for="appointment-date">Appointment date</label>
+                            <input type="date" id="appointment-date" name="appointment-date">
+                        </div>
+
+                        <fieldset class="time-slots">
+                            <legend>Available time</legend>
+                            <div class="slot-list">
+                                <label class="time-slot">
+                                    <input type="radio" name="time" value="09:00">
+                                    <span>09:00 AM</span>
+                                </label>
+                                <label class="time-slot">
+                                    <input type="radio" name="time" value="10:30">
+                                    <span>10:30 AM</span>
+                                </label>
+                                <label class="time-slot">
+                                    <input type="radio" name="time" value="12:00">
+                                    <span>12:00 PM</span>
+                                </label>
+                                <label class="time-slot">
+                                    <input type="radio" name="time" value="01:30">
+                                    <span>01:30 PM</span>
+                                </label>
+                            </div>
+                        </fieldset>
+                    </form>
+                </div>
+
+                <div class="finish-booking">
+                    <button type="submit" form="booking-form" class="confirm-button">Confirm appointment</button>
+                    <a href="my-appointment.html" class="booking-link">View my bookings</a>
+                </div>
+            </section>
+        </main>
+        <script src="appointment.js"></script>
+    </body>
+
+</html>
