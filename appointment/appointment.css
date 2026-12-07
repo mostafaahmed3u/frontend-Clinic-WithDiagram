@@ -4,6 +4,17 @@
     box-sizing: border-box;
 }
 
+:root {
+    --primary-color: #28bf96;
+    --primary-color-dark: #209677;
+    --text-dark: #111827;
+    --text-light: #6b7280;
+    --white: #f8fbfa;
+    --background-color: #f8fbfa;
+    --border-color: #dcefe9;
+    --primary-tint: #defcf4;
+}
+
 body {
     min-height: 100vh;
     background-color: #f8fbfa;
@@ -266,3 +277,28 @@ select:disabled {
     }
 
 }
+
+/* Clinic theme */
+body { color: var(--text-dark); }
+.top-bar, .appointment-box, select, input[type="date"], .time-slot span, .booking-link { background-color: var(--white); }
+.top-bar, .appointment-box { border-color: var(--border-color); }
+.small-title, .form-title > span, .confirm-button { background-color: var(--primary-color); color: var(--white); }
+.small-title { background: none; color: var(--primary-color); }
+.heading-text, .form-title p, select, input[type="date"], .time-slot span { color: var(--text-light); }
+select, input[type="date"], .time-slot span { border-color: var(--border-color); }
+select:hover, input[type="date"]:hover, select:focus, input[type="date"]:focus, .time-slot:hover span { border-color: var(--primary-color); }
+select:focus, input[type="date"]:focus { box-shadow: 0 0 0 3px rgba(40, 191, 150, .12); }
+.time-slot input:checked + span { border-color: var(--primary-color); background-color: var(--primary-color); color: var(--white); }
+.booking-link { border-color: var(--primary-color); color: var(--primary-color); }
+.confirm-button:hover, .booking-link:hover { background-color: var(--primary-color-dark); color: var(--white); }
+
+.clinic-header__inner { padding: 2rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.clinic-logo { color: var(--primary-color); font-size: 1.5rem; font-weight: 600; text-decoration: none; }
+.clinic-nav { display: flex; align-items: center; gap: 2rem; list-style: none; }
+.clinic-nav a { color: var(--text-light); cursor: pointer; text-decoration: none; transition: .3s; }
+.clinic-nav a:hover { color: var(--primary-color); }
+.clinic-register { padding: 1rem 2rem; border-radius: 5px; background: var(--primary-color); color: var(--white); text-decoration: none; transition: .3s; }
+.clinic-register:hover { background: var(--primary-color-dark); }
+.clinic-footer { padding: 15px; text-align: center; }
+.clinic-footer__copyright { color: var(--text-light); font-size: .9rem; }
+@media (max-width: 900px) { .clinic-nav { display: none; } }

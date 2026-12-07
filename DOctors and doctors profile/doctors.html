@@ -9,16 +9,22 @@
 <body>
 
   
-  <nav class="navbar">
-    <div class="logo">GreenCare Clinic</div>
-    <ul class="nav-links">
-      <li><a href="patient-dashboard.html">Dashboard</a></li>
-      <li><a href="doctors.html" class="active">Doctors List</a></li>
-      <li><a href="booking.html">Book Appointment</a></li>
-      <li><a href="my-appointments.html">My Appointments</a></li>
-      <li><a href="login.html">Logout</a></li>
-    </ul>
-  </nav>
+  <header class="clinic-header">
+    <div class="clinic-header__inner">
+      <a class="clinic-logo" href="../index.html">Clinic</a>
+      <nav aria-label="Main navigation">
+        <ul class="clinic-nav">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="../appointment/appointment.html">Book Appointment</a></li>
+          <li><a href="../appointment/my-appointment.html">My Appointments</a></li>
+          <li><a href="../patient-dashboard/patient-dashboard.html">Patient Dashboard</a></li>
+          <li><a href="../doctor_dashboard/login.html">Doctor Dashboard</a></li>
+        </ul>
+      </nav>
+      <a class="clinic-register" href="../doctor_dashboard/login.html?tab=register">Register Now</a>
+    </div>
+  </header>
 
   <div class="container">
     <div class="page-header">
@@ -106,5 +112,8 @@
     displayDoctors(doctorsData);
   </script>
 
+  <footer class="clinic-footer">
+    <p class="clinic-footer__copyright">&copy; 2026 Clinic. All rights reserved.</p>
+  </footer>
 </body>
 </html>

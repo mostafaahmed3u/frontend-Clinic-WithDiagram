@@ -3,30 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Patient Dashboard - OM 3peer</title>
+  <title>Patient Dashboard - Clinic</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="patient-dashboard.css" />
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="container nav">
-      <a href="../index.html" class="brand">OM 3peer</a>
-      <nav class="links">
-        <a href="../index.html">Home</a>
-        <a href="patient-dashboard.html" class="active">Patient Dashboard</a>
-        <a href="appointment/appointment.html">Book Appointment</a>
+  <header class="clinic-header">
+    <div class="clinic-header__inner">
+      <a href="../index.html" class="clinic-logo">Clinic</a>
+      <nav aria-label="Main navigation">
+        <ul class="clinic-nav">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../DOctors and doctors profile/doctors.html">Doctors</a></li>
+          <li><a href="../appointment/appointment.html">Book Appointment</a></li>
+          <li><a href="../appointment/my-appointment.html">My Appointments</a></li>
+          <li><a href="patient-dashboard.html" class="active">Patient Dashboard</a></li>
+          <li><a href="../doctor_dashboard/login.html">Doctor Dashboard</a></li>
+        </ul>
       </nav>
-      <button id="logoutBtn" class="btn-outline">Logout</button>
+      <button id="logoutBtn" type="button" class="clinic-register">Logout</button>
     </div>
   </header>
 
   <main class="container page">
     <div class="top-row">
       <div>
-        <h1>Welcome, <span id="patientName">Mohamed Ibrahim</span></h1>
+        <h1>Welcome</h1>
         <p>Here are your booked appointments.</p>
       </div>
-      <a href="appointment/appointment.html" class="btn-green">Book New Appointment</a>
     </div>
 
     <div class="cards">
@@ -47,29 +55,61 @@
     <div class="box">
       <div class="box-head">
         <h2>My Booked Appointments</h2>
-        <select id="filterStatus">
-          <option value="All">All</option>
-          <option value="Confirmed">Confirmed</option>
-          <option value="Cancelled">Cancelled</option>
-        </select>
       </div>
 
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Doctor</th>
-            <th>Specialty</th>
-            <th>Date</th>
-            <th>Time</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="appointmentsList"></tbody>
-      </table>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Doctor</th>
+              <th>Specialty</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentsList"></tbody>
+        </table>
+      </div>
     </div>
   </main>
+
+  <div id="rescheduleModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rescheduleTitle">
+      <div class="modal-header">
+        <h3 id="rescheduleTitle">Reschedule Appointment</h3>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <p id="rescheduleInfo" class="modal-subtitle"></p>
+      <form id="rescheduleForm">
+        <div class="form-group">
+          <label for="rescheduleDate">New Date</label>
+          <input type="date" id="rescheduleDate" required />
+        </div>
+        <div class="form-group">
+          <label for="rescheduleTime">New Time</label>
+          <select id="rescheduleTime" required>
+            <option value="09:00 AM">09:00 AM</option>
+            <option value="10:30 AM">10:30 AM</option>
+            <option value="12:00 PM">12:00 PM</option>
+            <option value="01:30 PM">01:30 PM</option>
+          </select>
+        </div>
+        <p id="rescheduleError" class="modal-error"></p>
+        <div class="modal-actions">
+          <button type="button" id="cancelRescheduleBtn" class="btn-outline">Close</button>
+          <button type="submit" class="btn-green">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="clinic-footer">
+    <p class="clinic-footer__copyright">&copy; 2026 Clinic. All rights reserved.</p>
+  </footer>
 
   <script src="patient-dashboard.js"></script>
 </body>

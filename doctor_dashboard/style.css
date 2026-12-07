@@ -207,18 +207,6 @@ nav {
   padding-bottom: 15px;
   text-align: center;
 }
-.footer p:not(.copyright){
-  text-transform: uppercase;
-  padding: 10px;
-  border-bottom: 1px solid black;
-  font-size: 22px;
-  width: fit-content;
-  margin: 10px auto;
-}
-.footer .social-icons i{
-  padding: 8px 12px;
-}
-
 .footer .copyright{
 margin-top: 10px;
 }

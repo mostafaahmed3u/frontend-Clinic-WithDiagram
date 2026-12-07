@@ -12,7 +12,22 @@
     </head>
 
     <body>
-        <header class="top-bar" aria-label="Top navigation"></header>
+        <header class="clinic-header">
+            <div class="clinic-header__inner">
+                <a class="clinic-logo" href="../index.html">Clinic</a>
+                <nav aria-label="Main navigation">
+                    <ul class="clinic-nav">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../DOctors and doctors profile/doctors.html">Doctors</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                        <li><a href="my-appointment.html">My Appointments</a></li>
+                        <li><a href="../patient-dashboard/patient-dashboard.html">Patient Dashboard</a></li>
+                        <li><a href="../doctor_dashboard/login.html">Doctor Dashboard</a></li>
+                    </ul>
+                </nav>
+                <a class="clinic-register" href="../doctor_dashboard/login.html?tab=register">Register Now</a>
+            </div>
+        </header>
 
         <main class="appointment-page">
             <section class="page-heading">
@@ -88,6 +103,9 @@
                 </div>
             </section>
         </main>
+        <footer class="clinic-footer">
+            <p class="clinic-footer__copyright">&copy; 2026 Clinic. All rights reserved.</p>
+        </footer>
         <script src="appointment.js"></script>
     </body>
 

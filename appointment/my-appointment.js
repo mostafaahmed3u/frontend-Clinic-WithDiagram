@@ -1,6 +1,21 @@
 const bookingsList = document.getElementById("bookings-list");
-const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-const appointments = JSON.parse(localStorage.getItem("clinicAppointments")) || [];
+const currentUser = JSON.parse(localStorage.getItem("currentUser")) || {
+    name: "Guest Patient",
+    email: "guest@om3peer.test",
+    role: "Patient"
+};
+const savedAppointments = JSON.parse(localStorage.getItem("clinicAppointments")) || [];
+const appointments = savedAppointments.length ? savedAppointments : [{
+    id: "OM-2026-001",
+    specialty: "Cardiology",
+    doctor: "Dr. Mazen",
+    patientName: "Guest Patient",
+    patientEmail: "guest@om3peer.test",
+    date: "2026-12-18",
+    time: "10:30 AM",
+    status: "Confirmed",
+    details: "General cardiac consultation. Please arrive 15 minutes before your appointment."
+}];
 
 let doctorView = "mine";
 
@@ -190,9 +205,5 @@ bookingsList.addEventListener("click", function (event) {
     showAppointments();
 });
 
-if (!currentUser) {
-    bookingsList.textContent = "Please log in to view appointments.";
-} else {
-    showViewSelector();
-    showAppointments();
-}
+showViewSelector();
+showAppointments();

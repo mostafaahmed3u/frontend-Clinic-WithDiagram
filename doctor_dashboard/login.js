@@ -1,4 +1,3 @@
-// القائمة الأساسية للمستخدمين (6 دكاترة + Admin + Patient)
 let defaultUsers = [
     {
         name: "Dr. Mazen Mohamed",
@@ -49,9 +48,7 @@ let defaultUsers = [
         role: "Patient"
     }
 ];
-// تحميل المستخدمين من localStorage أو استخدام القائمة الأساسية
 let users = JSON.parse(localStorage.getItem("users")) || defaultUsers;
-// ربط إيميل كل دكتور بصفحته الخاصة
 const doctorPages = {
     "mazen@clinic.com": "doctor_mazen.html",
     "ahmed@clinic.com": "doctor_ahmed.html",
@@ -81,7 +78,6 @@ document.getElementById("loginForm").addEventListener("submit", function(event) 
         return u.email.toLowerCase() === email && u.password === password;
     });
     if (user) {
-        // حفظ بيانات المستخدم اللي سجل دخول
         localStorage.setItem("currentUser", JSON.stringify(user));
         if (user.role === "Doctor") {
             let targetPage = doctorPages[user.email.toLowerCase()];
@@ -95,7 +91,7 @@ document.getElementById("loginForm").addEventListener("submit", function(event) 
             window.location.href = "Admin/admin.html";
         }
         else {
-            window.location.href = "Patient/patient.html";
+            window.location.href = "../patient-dashboard/patient-dashboard.html";
         }
     }
     else {
@@ -135,7 +131,6 @@ document.getElementById("registerForm").addEventListener("submit",function(event
     document.getElementById("registerForm").reset();
     showLogin();
 });
-// فتح تبويب التسجيل تلقائياً إذا تم تمرير ?tab=register في الرابط
 window.addEventListener("DOMContentLoaded", function () {
     const params = new URLSearchParams(window.location.search);
     if (params.get("tab") === "register") {

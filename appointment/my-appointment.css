@@ -4,6 +4,17 @@
     box-sizing: border-box;
 }
 
+:root {
+    --primary-color: #28bf96;
+    --primary-color-dark: #209677;
+    --text-dark: #111827;
+    --text-light: #6b7280;
+    --white: #f8fbfa;
+    --background-color: #f8fbfa;
+    --border-color: #dcefe9;
+    --primary-tint: #defcf4;
+}
+
 body {
     min-height: 100vh;
     background-color: #f8fbfa;
@@ -234,3 +245,27 @@ body {
         width: 100%;
     }
 }
+
+/* Clinic theme */
+body { color: var(--text-dark); }
+.top-bar, .booking-card { background-color: var(--white); border-color: var(--border-color); }
+.small-title, .status-text { color: var(--primary-color); }
+.booking-number, .action-button { background-color: var(--primary-color); color: var(--white); }
+.booking-head p, .booking-item span, .heading-text, .details-box p { color: var(--text-light); }
+.booking-data { border-color: var(--border-color); }
+.details-box, .reschedule-box { background-color: var(--primary-tint); }
+.new-date, .new-time { border-color: var(--border-color); color: var(--text-dark); }
+.new-date:focus, .new-time:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(40, 191, 150, .12); }
+.action-button { border-color: var(--primary-color); }
+.action-button:hover { background-color: var(--primary-color-dark); }
+
+.clinic-header__inner { padding: 2rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.clinic-logo { color: var(--primary-color); font-size: 1.5rem; font-weight: 600; text-decoration: none; }
+.clinic-nav { display: flex; align-items: center; gap: 2rem; list-style: none; }
+.clinic-nav a { color: var(--text-light); cursor: pointer; text-decoration: none; transition: .3s; }
+.clinic-nav a:hover { color: var(--primary-color); }
+.clinic-register { padding: 1rem 2rem; border-radius: 5px; background: var(--primary-color); color: var(--white); text-decoration: none; transition: .3s; }
+.clinic-register:hover { background: var(--primary-color-dark); }
+.clinic-footer { padding: 15px; text-align: center; }
+.clinic-footer__copyright { color: var(--text-light); font-size: .9rem; }
+@media (max-width: 900px) { .clinic-nav { display: none; } }

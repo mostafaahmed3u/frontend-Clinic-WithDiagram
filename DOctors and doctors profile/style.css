@@ -5,6 +5,17 @@
   font-family: Arial, sans-serif;
 }
 
+:root {
+  --primary-color: #28bf96;
+  --primary-color-dark: #209677;
+  --text-dark: #111827;
+  --text-light: #6b7280;
+  --white: #f8fbfa;
+  --background-color: #f8fbfa;
+  --border-color: #dcefe9;
+  --primary-tint: #defcf4;
+}
+
 body {
   background-color: #f4fbf6;
   color: #1f3a2e;
@@ -274,3 +285,32 @@ body {
   text-align: center;
   color: #3e5c4d;
 }
+
+/* Clinic theme */
+body { background-color: var(--background-color); color: var(--text-dark); font-family: "Roboto", Arial, sans-serif; }
+.navbar, .page-header, .filter-box, .doctor-card, .profile-card, .empty-message { background-color: var(--white); border-color: var(--border-color); }
+.logo, .page-header h1, .filter-group label, .profile-section h3 { color: var(--primary-color); }
+.nav-links a { color: var(--text-dark); }
+.nav-links a:hover, .nav-links a.active, .specialty-badge, .btn-outline:hover { background-color: var(--primary-tint); color: var(--primary-color); }
+.filter-group input, .filter-group select { border-color: var(--border-color); background-color: var(--white); }
+.doctor-card:hover { border-color: var(--primary-color); }
+.specialty-badge, .slot-tag { background-color: var(--primary-tint); color: var(--primary-color-dark); border-color: var(--primary-color); }
+.doctor-card h3 { color: var(--text-dark); }
+.doctor-info, .empty-message { color: var(--text-light); }
+.btn { background-color: var(--primary-color); }
+.btn:hover { background-color: var(--primary-color-dark); }
+.btn-outline { background-color: var(--white); color: var(--primary-color); border-color: var(--primary-color); }
+.profile-top, .profile-section h3 { border-color: var(--border-color); }
+.profile-avatar { background-color: var(--primary-tint); border-color: var(--primary-color); color: var(--primary-color); }
+.details-list li { background-color: var(--background-color); border-color: var(--border-color); }
+
+.clinic-header__inner { padding: 2rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.clinic-logo { color: var(--primary-color); font-size: 1.5rem; font-weight: 600; text-decoration: none; }
+.clinic-nav { display: flex; align-items: center; gap: 2rem; list-style: none; }
+.clinic-nav a { color: var(--text-light); cursor: pointer; text-decoration: none; transition: .3s; }
+.clinic-nav a:hover { color: var(--primary-color); }
+.clinic-register { padding: 1rem 2rem; border-radius: 5px; background: var(--primary-color); color: var(--white); text-decoration: none; transition: .3s; }
+.clinic-register:hover { background: var(--primary-color-dark); }
+.clinic-footer { padding: 15px; text-align: center; }
+.clinic-footer__copyright { color: var(--text-light); font-size: .9rem; }
+@media (max-width: 900px) { .clinic-nav { display: none; } }

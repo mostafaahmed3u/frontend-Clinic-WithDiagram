@@ -15,7 +15,7 @@ body {
 }
 
 .login-container {
-    background-color: #f0f4f3;
+    background-color: rgba(49, 199, 240, 0.447);
     width: 350px;
     padding: 30px;
     border-radius: 10px;
@@ -73,3 +73,4 @@ form p {
     margin-top: 15px;
     color: red;
 }
+
