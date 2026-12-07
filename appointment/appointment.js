@@ -2,9 +2,11 @@ const specialtySelect = document.getElementById("specialty");
 const doctorSelect = document.getElementById("doctor");
 
 const doctors = {
-    general: ["Dr. Ahmed", "Dr. Mona"],
-    cardiology: ["Dr. Hassan", "Dr. Mahmoud"],
-    dermatology: ["Dr. Ali", "Dr. Salma"]
+    cardiology: ["Dr. Mazen","Dr. Ahmed"],
+    dermatology: ["Dr. Sara"],
+    Pediatrics: ["Dr. Omar"],
+    Orthopedics: ["Dr. Nour"],
+    Dentistry: ["Dr. Youssef"]
 };
 
 specialtySelect.addEventListener("change", function () {
