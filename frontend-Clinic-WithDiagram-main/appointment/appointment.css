@@ -1,0 +1,304 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #28bf96;
+    --primary-color-dark: #209677;
+    --text-dark: #111827;
+    --text-light: #6b7280;
+    --white: #f8fbfa;
+    --background-color: #f8fbfa;
+    --border-color: #dcefe9;
+    --primary-tint: #defcf4;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #f8fbfa;
+    color: #1d2b27;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+.top-bar {
+    height: 80px;
+    background-color: white;
+    border-bottom: 1px solid #e2ebe7;
+}
+
+.appointment-page {
+    width: 90%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 60px 0 70px;
+}
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.small-title {
+    margin-bottom: 10px;
+    color: #148a63;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.page-heading h1 {
+    margin-bottom: 10px;
+    font-size: 35px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.heading-text {
+    color: #6d7b76;
+    font-size: 15px;
+}
+
+.appointment-box {
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: hidden;
+    background-color: white;
+    border: 1px solid #e2ebe7;
+    border-radius: 15px;
+}
+
+.booking-form {
+    padding: 35px;
+}
+
+.form-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.form-title > span {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 50%;
+    background-color: #148a63;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+.form-title p {
+    margin-top: 4px;
+    color: #6d7b76;
+    font-size: 13px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+label,
+legend {
+    color: #1d2b27;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+select,
+input[type="date"] {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 15px;
+    outline: none;
+    border: 1px solid #d7e1dc;
+    border-radius: 8px;
+    background-color: white;
+    color: #6d7b76;
+    font: inherit;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+select:hover,
+input[type="date"]:hover {
+    border-color: #148a63;
+}
+
+select:focus,
+input[type="date"]:focus {
+    border-color: #148a63;
+    box-shadow: 0 0 0 3px rgba(20, 138, 99, 0.1);
+}
+
+select:disabled {
+    background-color: #f8fbfa;
+    color: #6d7b76;
+    cursor: not-allowed;
+}
+
+.time-slots {
+    border: 0;
+}
+
+.time-slots legend {
+    margin-bottom: 10px;
+}
+
+.slot-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.time-slot {
+    cursor: pointer;
+}
+
+.time-slot input {
+    position: absolute;
+    opacity: 0;
+}
+
+.time-slot span {
+    display: block;
+    padding: 12px 10px;
+    border: 1px solid #d7e1dc;
+    border-radius: 8px;
+    background-color: white;
+    color: #6d7b76;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.time-slot:hover span {
+    border-color: #148a63;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(20, 138, 99, 0.1);
+}
+
+.time-slot input:checked + span {
+    border-color: #148a63;
+    background-color: #148a63;
+    color: white;
+}
+
+.finish-booking {
+    padding: 0 35px 35px;
+}
+
+.confirm-button {
+    width: 100%;
+    padding: 15px;
+    border: 0;
+    border-radius: 8px;
+    background-color: #148a63;
+    color: white;
+    cursor: pointer;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.confirm-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(20, 138, 99, 0.2);
+}
+
+.booking-link {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #148a63;
+    border-radius: 8px;
+    background-color: white;
+    color: #148a63;
+    text-align: center;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.booking-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(20, 138, 99, 0.2);
+}
+
+@media (max-width: 760px) {
+    .appointment-page {
+        width: 92%;
+        padding-top: 40px;
+    }
+
+}
+
+@media (max-width: 500px) {
+    .top-bar {
+        height: 60px;
+    }
+
+    .page-heading h1 {
+        font-size: 30px;
+    }
+
+    .booking-form {
+        padding: 25px 20px;
+    }
+
+    .finish-booking {
+        padding: 0 20px 25px;
+    }
+
+    .form-row,
+    .slot-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Clinic theme */
+body { color: var(--text-dark); }
+.top-bar, .appointment-box, select, input[type="date"], .time-slot span, .booking-link { background-color: var(--white); }
+.top-bar, .appointment-box { border-color: var(--border-color); }
+.small-title, .form-title > span, .confirm-button { background-color: var(--primary-color); color: var(--white); }
+.small-title { background: none; color: var(--primary-color); }
+.heading-text, .form-title p, select, input[type="date"], .time-slot span { color: var(--text-light); }
+select, input[type="date"], .time-slot span { border-color: var(--border-color); }
+select:hover, input[type="date"]:hover, select:focus, input[type="date"]:focus, .time-slot:hover span { border-color: var(--primary-color); }
+select:focus, input[type="date"]:focus { box-shadow: 0 0 0 3px rgba(40, 191, 150, .12); }
+.time-slot input:checked + span { border-color: var(--primary-color); background-color: var(--primary-color); color: var(--white); }
+.booking-link { border-color: var(--primary-color); color: var(--primary-color); }
+.confirm-button:hover, .booking-link:hover { background-color: var(--primary-color-dark); color: var(--white); }
+
+.clinic-header__inner { padding: 2rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.clinic-logo { color: var(--primary-color); font-size: 1.5rem; font-weight: 600; text-decoration: none; }
+.clinic-nav { display: flex; align-items: center; gap: 2rem; list-style: none; }
+.clinic-nav a { color: var(--text-light); cursor: pointer; text-decoration: none; transition: .3s; }
+.clinic-nav a:hover { color: var(--primary-color); }
+.clinic-register { padding: 1rem 2rem; border-radius: 5px; background: var(--primary-color); color: var(--white); text-decoration: none; transition: .3s; }
+.clinic-register:hover { background: var(--primary-color-dark); }
+.clinic-footer { padding: 15px; text-align: center; }
+.clinic-footer__copyright { color: var(--text-light); font-size: .9rem; }
+@media (max-width: 900px) { .clinic-nav { display: none; } }

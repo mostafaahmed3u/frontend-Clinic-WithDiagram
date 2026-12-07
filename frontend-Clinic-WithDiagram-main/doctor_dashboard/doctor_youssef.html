@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - Dr. Youssef Tarek</title>
+    <link rel="stylesheet" href="doctor_dashboard.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Clinic</h2>
+        <div class="doctor">
+            <div class="doctor-icon">👨‍⚕️</div>
+            <h3>Dr.Youssef</h3>
+            <p>Dentistry</p>
+        </div>
+        <a href="#" onclick="showPage('dashboard')">Dashboard</a>
+        <a href="#" onclick="showPage('appointments')">Appointments</a>
+        <a href="#" onclick="showPage('patients')">Patients</a>
+        <a href="#" onclick="showPage('prescriptions')">Prescriptions</a>
+        <a href="#" onclick="showPage('profile')">My Profile</a>
+    </div>
+    <div class="main">
+        <div id="dashboard" class="page Active">
+            <h1>Welcome Back,Dr.Youssef!</h1>
+            <p class="subtitle">Here's your clinic activity today.</p>
+            <div class="cards">
+                <div class="card blue">
+                    <h2>3</h2>
+                    <p>Today's Appointments</p>
+                </div>
+                <div class="card green">
+                    <h2>22</h2>
+                    <p>Total Patients</p>
+                </div>
+                <div class="card purple">
+                    <h2>14</h2>
+                    <p>Prescriptions</p>
+                </div>
+                <div class="card orange">
+                    <h2>4.8</h2>
+                    <p>Patient Rating</p>
+                </div>
+            </div>
+            <div class="box">
+                <h2>Upcoming Appointments</h2>
+                <table>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Time</th>
+                        <th>Type</th>
+                    </tr>
+                    <tr>
+                        <td>Amr Zaki</td>
+                        <td>11:00 AM</td>
+                        <td>Migraine Follow-up</td>
+                    </tr>
+                    <tr>
+                        <td>Salma Fathy</td>
+                        <td>01:00 PM</td>
+                        <td>Consultation</td>
+                    </tr>
+                    <tr>
+                        <td>Kareem Essam</td>
+                        <td>02:30 PM</td>
+                        <td>EEG Review</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div id="appointments" class="page">
+            <h1>My Appointments</h1>
+            <p class="subtitle">Manage your appointments.</p>
+            <div class="box">
+                <h2>Appointments List</h2>
+                <table>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                    <tr>
+                        <td>Amr Zaki</td>
+                        <td>28/11/2026</td>
+                        <td>11:00 AM</td>
+                    </tr>
+                    <tr>
+                        <td>Salma Fathy</td>
+                        <td>28/11/2026</td>
+                        <td>01:00 PM</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div id="patients" class="page">
+            <h1>My Patients</h1>
+            <p class="subtitle">Patient information.</p>
+            <div class="box">
+                <h2>Patients List</h2>
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Amr Zaki</td>
+                        <td>34</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Salma Fathy</td>
+                        <td>48</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Kareem Essam</td>
+                        <td>42</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div id="prescriptions" class="page">
+            <h1>Prescriptions</h1>
+            <p class="subtitle">Write a new prescription.</p>
+            <div class="box">
+                <h2>New Prescription</h2>
+                <form id="prescriptionForm">
+                    <label>Patient Name</label>
+                    <input type="text" id="patientName" required>
+                    <label>Medicine</label>
+                    <input type="text" id="medicine" required>
+                    <label>Instructions</label>
+                    <textarea id="instructions" required></textarea>
+                    <button type="submit">Save Prescription</button>
+                </form>
+                <h2>Saved Prescriptions</h2>
+                <div id="savedPrescriptions"></div>
+            </div>
+        </div>
+        <div id="profile" class="page">
+            <h1>My Profile</h1>
+            <p class="subtitle">Doctor information.</p>
+            <div class="box">
+                <h2>Personal Information</h2>
+                <p><b>Name:</b> Dr. Youssef Tarek</p>
+                <p><b>Specialization:</b>Dentistry</p>
+                <p><b>Email:</b> youssef@clinic.com</p>
+                <p><b>Phone:</b> 01066666666</p>
+            </div>
+        </div>
+    </div>
+    <script src="doctor_dashboard.js"></script>
+</body>
+</html>

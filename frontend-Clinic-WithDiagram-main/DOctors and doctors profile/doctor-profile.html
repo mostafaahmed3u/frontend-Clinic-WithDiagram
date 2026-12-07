@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Profile - Clinic Appointment System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  
+  <header class="clinic-header">
+    <div class="clinic-header__inner">
+      <a class="clinic-logo" href="../index.html">Clinic</a>
+      <nav aria-label="Main navigation">
+        <ul class="clinic-nav">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="../appointment/appointment.html">Book Appointment</a></li>
+          <li><a href="../appointment/my-appointment.html">My Appointments</a></li>
+          <li><a href="../patient-dashboard/patient-dashboard.html">Patient Dashboard</a></li>
+          <li><a href="../doctor_dashboard/login.html">Doctor Dashboard</a></li>
+        </ul>
+      </nav>
+      <a class="clinic-register" href="../doctor_dashboard/login.html?tab=register">Register Now</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="profileContainer"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    function loadDoctorProfile() {
+      const params = new URLSearchParams(window.location.search);
+      const doctorId = parseInt(params.get("id"));
+      const container = document.getElementById("profileContainer");
+
+      
+      let doctor = doctorsData[0];
+      for (let i = 0; i < doctorsData.length; i++) {
+        if (doctorsData[i].id === doctorId) {
+          doctor = doctorsData[i];
+          break;
+        }
+      }
+
+      
+      const nameParts = doctor.name.replace("Dr. ", "").split(" ");
+      const initials = nameParts[0][0] + (nameParts[1] ? nameParts[1][0] : "");
+
+      
+      let slotsHTML = "";
+      for (let i = 0; i < doctor.availableSlots.length; i++) {
+        slotsHTML += `<span class="slot-tag">${doctor.availableSlots[i]}</span>`;
+      }
+
+      container.innerHTML = `
+        <div class="profile-card">
+          <div class="profile-top">
+            <div class="profile-header-info">
+              <div class="profile-avatar">${initials}</div>
+              <div>
+                <span class="specialty-badge">${doctor.specialty}</span>
+                <h1>${doctor.name}</h1>
+                <p>${doctor.education}</p>
+              </div>
+            </div>
+            <div>
+              <a href="../appointment/appointment.html?doctorId=${doctor.id}" class="btn">Book Appointment</a>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h3>About Doctor</h3>
+            <p>${doctor.bio}</p>
+          </div>
+
+          <div class="profile-section">
+            <h3>Clinic Details</h3>
+            <ul class="details-list">
+              <li><strong>Specialty:</strong> ${doctor.specialty}</li>
+              <li><strong>Experience:</strong> ${doctor.experience}</li>
+              <li><strong>Consultation Fee:</strong> ${doctor.fee}</li>
+              <li><strong>Clinic Room:</strong> ${doctor.room}</li>
+              <li><strong>Patient Rating:</strong> ${doctor.rating}</li>
+            </ul>
+          </div>
+
+          <div class="profile-section">
+            <h3>Available Appointment Slots</h3>
+            <div class="slots-container">
+              ${slotsHTML}
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <a href="doctors.html" class="btn btn-outline">Back to Doctors List</a>
+            <a href="../appointment/appointment.html?doctorId=${doctor.id}" class="btn">Proceed to Booking</a>
+          </div>
+        </div>
+      `;
+    }
+
+    loadDoctorProfile();
+  </script>
+
+  <footer class="clinic-footer">
+    <p class="clinic-footer__copyright">&copy; 2026 Clinic. All rights reserved.</p>
+  </footer>
+</body>
+</html>

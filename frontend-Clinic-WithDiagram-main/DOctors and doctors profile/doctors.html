@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctors List - Clinic Appointment System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  
+  <header class="clinic-header">
+    <div class="clinic-header__inner">
+      <a class="clinic-logo" href="../index.html">Clinic</a>
+      <nav aria-label="Main navigation">
+        <ul class="clinic-nav">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="../appointment/appointment.html">Book Appointment</a></li>
+          <li><a href="../appointment/my-appointment.html">My Appointments</a></li>
+          <li><a href="../patient-dashboard/patient-dashboard.html">Patient Dashboard</a></li>
+          <li><a href="../doctor_dashboard/login.html">Doctor Dashboard</a></li>
+        </ul>
+      </nav>
+      <a class="clinic-register" href="../doctor_dashboard/login.html?tab=register">Register Now</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>Browse Doctors</h1>
+      <p>Search by doctor name or filter by medical specialty to view profiles and available slots.</p>
+    </div>
+
+    
+    <div class="filter-box">
+      <div class="filter-group">
+        <label for="searchInput">Search Doctor Name</label>
+        <input type="text" id="searchInput" placeholder="e.g. Dr. Ahmed Hassan" onkeyup="filterDoctors()">
+      </div>
+
+      <div class="filter-group">
+        <label for="specialtySelect">Filter by Specialty</label>
+        <select id="specialtySelect" onchange="filterDoctors()">
+          <option value="All">All Specialties</option>
+          <option value="Cardiology">Cardiology</option>
+          <option value="Dermatology">Dermatology</option>
+          <option value="Pediatrics">Pediatrics</option>
+          <option value="Orthopedics">Orthopedics</option>
+          <option value="Dentistry">Dentistry</option>
+        </select>
+      </div>
+    </div>
+
+   
+    <div id="doctorsContainer" class="doctors-grid"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    function displayDoctors(list) {
+      const container = document.getElementById("doctorsContainer");
+      container.innerHTML = "";
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="empty-message">No doctors found matching your search.</div>';
+        return;
+      }
+
+      for (let i = 0; i < list.length; i++) {
+        const doc = list[i];
+
+        const card = document.createElement("div");
+        card.className = "doctor-card";
+
+        card.innerHTML = `
+          <div>
+            <span class="specialty-badge">${doc.specialty}</span>
+            <h3>${doc.name}</h3>
+            <div class="doctor-info">
+              <p><strong>Experience:</strong> ${doc.experience}</p>
+              <p><strong>Consultation Fee:</strong> ${doc.fee}</p>
+              <p><strong>Available Slots:</strong> ${doc.availableSlots.length} slots</p>
+            </div>
+          </div>
+          <a href="doctor-profile.html?id=${doc.id}" class="btn">View Profile</a>
+        `;
+
+        container.appendChild(card);
+      }
+    }
+
+    function filterDoctors() {
+      const searchText = document.getElementById("searchInput").value.toLowerCase();
+      const selectedSpecialty = document.getElementById("specialtySelect").value;
+
+      const filtered = [];
+      for (let i = 0; i < doctorsData.length; i++) {
+        const doc = doctorsData[i];
+        const matchesName = doc.name.toLowerCase().includes(searchText);
+        const matchesSpecialty = (selectedSpecialty === "All") || (doc.specialty === selectedSpecialty);
+
+        if (matchesName && matchesSpecialty) {
+          filtered.push(doc);
+        }
+      }
+
+      displayDoctors(filtered);
+    }
+
+    
+    displayDoctors(doctorsData);
+  </script>
+
+  <footer class="clinic-footer">
+    <p class="clinic-footer__copyright">&copy; 2026 Clinic. All rights reserved.</p>
+  </footer>
+</body>
+</html>
