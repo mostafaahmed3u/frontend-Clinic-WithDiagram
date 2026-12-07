@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Dashboard - OM 3peer</title>
+  <link rel="stylesheet" href="patient-dashboard.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a href="../index.html" class="brand">OM 3peer</a>
+      <nav class="links">
+        <a href="../index.html">Home</a>
+        <a href="patient-dashboard.html" class="active">Patient Dashboard</a>
+        <a href="appointment/appointment.html">Book Appointment</a>
+      </nav>
+      <button id="logoutBtn" class="btn-outline">Logout</button>
+    </div>
+  </header>
+
+  <main class="container page">
+    <div class="top-row">
+      <div>
+        <h1>Welcome, <span id="patientName">Mohamed Ibrahim</span></h1>
+        <p>Here are your booked appointments.</p>
+      </div>
+      <a href="appointment/appointment.html" class="btn-green">Book New Appointment</a>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h2 id="totalCount">0</h2>
+        <p>Total Appointments</p>
+      </div>
+      <div class="card">
+        <h2 id="upcomingCount">0</h2>
+        <p>Confirmed</p>
+      </div>
+      <div class="card">
+        <h2 id="cancelledCount">0</h2>
+        <p>Cancelled</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-head">
+        <h2>My Booked Appointments</h2>
+        <select id="filterStatus">
+          <option value="All">All</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Doctor</th>
+            <th>Specialty</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="appointmentsList"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="patient-dashboard.js"></script>
+</body>
+</html>
